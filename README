@@ -1,0 +1,206 @@
+# AI Travel Planner – Agentic AI in Production
+
+## Overview
+
+AI Travel Planner is a production-oriented multi-agent travel planning application built using **LangGraph**, **Groq LLM**, **OpenWeather**, and **OpenStreetMap**.
+
+The system demonstrates modern Agentic AI engineering practices including:
+
+* Multi-agent orchestration
+* Tool calling
+* Runtime guardrails
+* Retry and fault tolerance
+* Automated testing
+* Observability with LangSmith
+* Metrics instrumentation
+* Streamlit user interface
+
+---
+
+# Architecture
+
+```
+User
+   │
+   ▼
+Streamlit UI
+   │
+   ▼
+LangGraph Workflow
+   │
+   ├── Planner Agent (Groq)
+   ├── Weather Tool (OpenWeather)
+   ├── Attractions Tool (OpenStreetMap)
+   ├── Stay Recommendation Tool
+   ├── Budget Estimation Tool
+   │
+   ▼
+Itinerary Agent
+   │
+   ▼
+Final Travel Plan
+
+Observability
+ ├── LangSmith Traces
+ ├── Logging
+ └── OpenTelemetry Metrics
+```
+
+---
+
+# Features
+
+* Multi-agent workflow using LangGraph
+* Planner Agent extracts structured trip information
+* Weather lookup using OpenWeather API
+* Attraction search using OpenStreetMap
+* Stay recommendation engine
+* Budget estimation
+* AI-generated day-wise itinerary
+* Runtime input validation
+* Retry mechanism for external APIs
+* LangSmith tracing
+* OpenTelemetry metrics
+* Streamlit web application
+
+---
+
+# Tech Stack
+
+* Python 3.11
+* LangGraph
+* LangChain
+* Groq LLM
+* Streamlit
+* OpenWeather API
+* OpenStreetMap
+* LangSmith
+* OpenTelemetry
+* Pytest
+* Requests
+
+---
+
+# Project Structure
+
+```
+.
+├── app.py
+├── main.py
+├── planner_agent.py
+├── itinerary_agent.py
+├── travel_graph.py
+├── tools.py
+├── guardrails.py
+├── fault_tolerance.py
+├── logger.py
+├── metrics.py
+├── state.py
+├── tests/
+├── requirements.txt
+└── README.md
+```
+
+---
+
+# Installation
+
+Clone the repository.
+
+```
+git clone <repository_url>
+
+cd agentic_ai_certification
+```
+
+Create a virtual environment.
+
+```
+python -m venv .venv
+```
+
+Activate the environment.
+
+Windows
+
+```
+.venv\Scripts\activate
+```
+
+Install dependencies.
+
+```
+pip install -r requirements.txt
+```
+
+Create a `.env` file using `.env.example`.
+
+---
+
+# Run the Application
+
+Streamlit UI
+
+```
+streamlit run app.py
+```
+
+Console version
+
+```
+python main.py
+```
+
+---
+
+# Running Tests
+
+```
+python -m pytest -v
+```
+
+---
+
+# Observability
+
+The project uses:
+
+* LangSmith for end-to-end LLM tracing
+* Python logging for application logs
+* OpenTelemetry metrics instrumentation
+
+---
+
+# Guardrails
+
+The application validates user prompts before execution to block malicious or unsafe requests.
+
+---
+
+# Fault Tolerance
+
+External API calls are wrapped with retry logic to improve resilience against transient failures.
+
+---
+
+# Sample Prompt
+
+```
+Plan a 5 day trip to Tokyo with a budget of ₹100000.
+```
+
+---
+
+# Future Improvements
+
+* Hotel recommendation APIs
+* Flight search integration
+* Interactive maps
+* Currency conversion
+* Multi-language itinerary generation
+
+---
+
+# License
+
+This project was developed as part of the **ReadyTensor Agentic AI in Production Certification**.
